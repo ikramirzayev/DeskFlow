@@ -47,9 +47,9 @@
                         {
                             var kullanici = await UserManager.GetUserAsync(User);
                             <li class="nav-item ms-sm-auto">
-                                <span class="nav-link">
+                                <a class="nav-link" asp-page="/Profil" title="Profilim">
                                     Merhaba, @kullanici?.Ad
-                                </span>
+                                </a>
                             </li>
 
                             <li class="nav-item">
