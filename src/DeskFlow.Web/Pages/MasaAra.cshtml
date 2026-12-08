@@ -1,0 +1,92 @@
+﻿@page
+@model DeskFlow.Web.Pages.MasaAraModel
+@{
+    ViewData["Title"] = "Masa Ara";
+}
+
+<h1 class="h3 mb-3">Boş Masa Ara</h1>
+
+<form method="get" class="row g-3 mb-4">
+    <div class="col-12 col-md-3">
+        <label asp-for="Tarih" class="form-label">Tarih</label>
+        <input asp-for="Tarih" type="date" class="form-control" />
+    </div>
+    <div class="col-6 col-md-2">
+        <label asp-for="Baslangic" class="form-label">Başlangıç</label>
+        <input asp-for="Baslangic" type="time" class="form-control" value="@Model.Baslangic?.ToString("HH:mm")" />
+    </div>
+    <div class="col-6 col-md-2">
+        <label asp-for="Bitis" class="form-label">Bitiş</label>
+        <input asp-for="Bitis" type="time" class="form-control" value="@Model.Bitis?.ToString("HH:mm")" />
+    </div>
+    <div class="col-12 col-md-3">
+        <label asp-for="SalonId" class="form-label">Salon</label>
+        <select asp-for="SalonId" class="form-select">
+            <option value="">Tüm salonlar</option>
+            @foreach (var salon in Model.Salonlar)
+            {
+                <option value="@salon.Id">@salon.Ad</option>
+            }
+        </select>
+    </div>
+    <div class="col-12">
+        <div class="form-check form-check-inline">
+            <input asp-for="Prizli" class="form-check-input" />
+            <label asp-for="Prizli" class="form-check-label">Prizli</label>
+        </div>
+        <div class="form-check form-check-inline">
+            <input asp-for="Sessiz" class="form-check-input" />
+            <label asp-for="Sessiz" class="form-check-label">Sessiz bölge</label>
+        </div>
+    </div>
+    <div class="col-12">
+        <button type="submit" class="btn btn-dark df-btn">Ara</button>
+    </div>
+</form>
+
+@if (Model.Hata is not null)
+{
+    <div class="alert alert-danger">@Model.Hata</div>
+}
+
+@if (Model.Sonuclar is not null)
+{
+    if (Model.Sonuclar.Count == 0)
+    {
+        <div class="alert alert-info">Bu saatte boş masa yok, saati değiştirin.</div>
+    }
+
+    foreach (var grup in Model.Sonuclar.GroupBy(m => m.Salon.Ad))
+    {
+        <h2 class="h5 mt-3">@grup.Key</h2>
+        <div class="row g-3">
+            @foreach (var masa in grup)
+            {
+                <div class="col-12 col-sm-6 col-md-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="h6">Masa @masa.MasaNo</h3>
+                            <p class="text-muted mb-2">Kat @masa.Salon.Kat</p>
+                            @if (masa.PrizliMi)
+                            {
+                                <span class="badge text-bg-secondary">Prizli</span>
+                            }
+                            @if (masa.SessizBolgeMi)
+                            {
+                                <span class="badge text-bg-secondary">Sessiz bölge</span>
+                            }
+                            <a class="btn btn-dark df-btn w-100 mt-3"
+                               asp-page="/RezervasyonOlustur"
+                               asp-route-masaId="@masa.Id"
+                               asp-route-tarih="@Model.Tarih?.ToString("yyyy-MM-dd")"
+                               asp-route-baslangic="@Model.Baslangic?.ToString("HH:mm")"
+                               asp-route-bitis="@Model.Bitis?.ToString("HH:mm")">
+                                Rezervasyon yap
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+}
