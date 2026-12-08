@@ -56,7 +56,7 @@ namespace DeskFlow.Web.Pages
             public TimeOnly? BitisSaati { get; set; }
         }
 
-        public async Task<IActionResult> OnGetAsync()
+        public async Task<IActionResult> OnGetAsync(DateOnly? tarih, TimeOnly? baslangic, TimeOnly? bitis)
         {
             if (!await MasayiYukleAsync())
             {
@@ -65,10 +65,11 @@ namespace DeskFlow.Web.Pages
 
             // Varsayılan: bir sonraki tam saatten başlayan 2 saatlik rezervasyon.
             var sonrakiSaat = DateTime.Now.AddHours(1);
-            var baslangic = new DateTime(sonrakiSaat.Year, sonrakiSaat.Month, sonrakiSaat.Day, sonrakiSaat.Hour, 0, 0);
-            Input.Tarih = DateOnly.FromDateTime(baslangic);
-            Input.BaslangicSaati = TimeOnly.FromDateTime(baslangic);
-            Input.BitisSaati = TimeOnly.FromDateTime(baslangic.AddHours(2));
+            var varsayilan = new DateTime(sonrakiSaat.Year, sonrakiSaat.Month, sonrakiSaat.Day, sonrakiSaat.Hour, 0, 0);
+            // Masa Ara'dan gelindiyse o değerler, yoksa varsayılanlar.
+            Input.Tarih = tarih ?? DateOnly.FromDateTime(varsayilan);
+            Input.BaslangicSaati = baslangic ?? TimeOnly.FromDateTime(varsayilan);
+            Input.BitisSaati = bitis ?? TimeOnly.FromDateTime(varsayilan.AddHours(2));
 
             return Page();
         }

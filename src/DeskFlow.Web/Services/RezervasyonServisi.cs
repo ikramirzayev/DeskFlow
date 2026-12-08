@@ -204,6 +204,43 @@ public class RezervasyonServisi
         return null;
     }
 
+    public async Task<(string? Hata, List<Masa> Masalar)> BosMasalarAsync(
+    DateOnly tarih, TimeOnly baslangic, TimeOnly bitis,
+    int? salonId, bool sadecePrizli, bool sadeceSessiz)
+    {
+        var baslangicZamani = tarih.ToDateTime(baslangic);
+        var bitisZamani = tarih.ToDateTime(bitis);
+
+        var masalar = await _db.Masalar
+            .Include(m => m.Salon)
+            .Where(m => m.AktifMi && m.Salon.AktifMi)
+            .Where(m => salonId == null || m.SalonId == salonId)
+            .Where(m => !sadecePrizli || m.PrizliMi)
+            .Where(m => !sadeceSessiz || m.SessizBolgeMi)
+            .OrderBy(m => m.Salon.Ad).ThenBy(m => m.MasaNo)
+            .ToListAsync();
+
+        // Kurallar OlusturAsync ile aynı metottan geçiyor.
+        var uygunlar = masalar
+            .Where(m => KurallariKontrolEt(m, baslangicZamani, bitisZamani, DateTime.Now) is null)
+            .ToList();
+
+        if (uygunlar.Count == 0 && masalar.Count > 0)
+        {
+            return (KurallariKontrolEt(masalar[0], baslangicZamani, bitisZamani, DateTime.Now), uygunlar);
+        }
+
+        var baslangicUtc = YereldenUtc(baslangicZamani);
+        var bitisUtc = YereldenUtc(bitisZamani);
+
+        var doluIdler = await _db.Rezervasyonlar
+            .Where(r => (r.Durum == RezervasyonDurumu.Beklemede || r.Durum == RezervasyonDurumu.Aktif) &&
+                        r.Baslangic < bitisUtc && baslangicUtc < r.Bitis)
+            .Select(r => r.MasaId)
+            .ToListAsync();
+
+        return (null, uygunlar.Where(m => !doluIdler.Contains(m.Id)).ToList());
+    }
     public static DateTime YereldenUtc(DateTime yerel) =>
         DateTime.SpecifyKind(yerel, DateTimeKind.Local).ToUniversalTime();
 }
