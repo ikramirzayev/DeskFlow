@@ -1,0 +1,85 @@
+@page
+@model DeskFlow.Web.Pages.ProfilModel
+@{
+    ViewData["Title"] = "Profilim";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+        <h1 class="h3 mb-4">Profilim</h1>
+
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+                <div class="card text-center h-100"><div class="card-body">
+                    <div class="h3 mb-0">@Model.ToplamRezervasyon</div>
+                    <small class="text-muted">Toplam rezervasyon</small>
+                </div></div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center h-100"><div class="card-body">
+                    <div class="h3 mb-0">@Model.Tamamlanan</div>
+                    <small class="text-muted">Tamamlanan</small>
+                </div></div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center h-100"><div class="card-body">
+                    <div class="h3 mb-0">@Model.Gelinmeyen</div>
+                    <small class="text-muted">Gelinmeyen</small>
+                </div></div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card text-center h-100"><div class="card-body">
+                    <div class="h3 mb-0">@Model.IptalEdilen</div>
+                    <small class="text-muted">İptal edilen</small>
+                </div></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h2 class="h5 card-title mb-3">Bilgilerim</h2>
+
+                <form method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="mb-3">
+                        <label class="form-label">E-posta</label>
+                        <input class="form-control" value="@Model.Email" readonly />
+                        <div class="form-text">E-posta giriş adınız olduğu için değiştirilemez.</div>
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label asp-for="Input.Ad" class="form-label"></label>
+                            <input asp-for="Input.Ad" class="form-control" />
+                            <span asp-validation-for="Input.Ad" class="text-danger"></span>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label asp-for="Input.Soyad" class="form-label"></label>
+                            <input asp-for="Input.Soyad" class="form-control" />
+                            <span asp-validation-for="Input.Soyad" class="text-danger"></span>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label asp-for="Input.OgrenciNo" class="form-label"></label>
+                            <input asp-for="Input.OgrenciNo" class="form-control" inputmode="numeric" />
+                            <span asp-validation-for="Input.OgrenciNo" class="text-danger"></span>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Kayıt tarihi</label>
+                            <input class="form-control" value="@Model.KayitTarihi.ToString("dd.MM.yyyy")" readonly />
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <button type="submit" class="btn btn-dark df-btn">Kaydet</button>
+                        <a asp-page="/SifreDegistir" class="btn btn-outline-secondary">Şifre değiştir</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
