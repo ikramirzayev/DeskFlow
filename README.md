@@ -75,6 +75,19 @@ Uygulama `https://localhost:7176` (veya `http://localhost:5080`) adresinde açı
 
 Yönetici paneli: `/Admin` (yalnızca `Yonetici` rolü). Varsayılan yönetici: `yonetici@deskflow.local`.
 
+### Demo verisi (isteğe bağlı, sunum için)
+
+Raporlar, Admin panelindeki doluluk ve salon detayındaki renkler dolu görünsün diye örnek veri yüklenebilir. Demo için şu ayarı yapın (şifre en az 6 karakter, bir rakam ve bir küçük harf içermeli):
+
+```bash
+cd src/DeskFlow.Web
+dotnet user-secrets set "Demo:Sifre" "demo123"
+```
+
+Uygulama **sadece Development ortamında** ve `Rezervasyonlar` tablosu **boşsa** şunları ekler: 3 öğrenci hesabı (`ayse.yilmaz@`, `mehmet.demir@`, `zeynep.kaya@ogr.deskflow.local`; şifre `Demo:Sifre`), son 6 güne yayılmış 24 geçmiş rezervasyon (Tamamlandi, Gelmedi, Iptal; tamamlananlarda check-in kaydı), bugün için biri şu an `Aktif`, ikisi sonraya `Beklemede` rezervasyon. Salon ve masa daha önce eklenmiş olmalıdır. Demo şifresi depoya konmaz; `Demo:Sifre` yoksa hiçbir şey eklenmez.
+
+Veriyi sıfırlamak için: `dotnet ef database drop`, `dotnet ef database update`, `dotnet run`.
+
 ### Web API ve Swagger
 
 Geliştirme ortamında Swagger arayüzü `http://localhost:5080/swagger` adresindedir.
