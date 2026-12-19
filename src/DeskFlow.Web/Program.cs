@@ -98,6 +98,19 @@ catch (Exception ex)
     app.Logger.LogWarning(ex, "Roller oluşturulamadı. Veritabanı hazır mı? (dotnet ef database update)");
 }
 
+// Demo verisi: sadece Development'ta, Rezervasyonlar boşken ve "Demo:Sifre" ayarlıysa yüklenir.
+if (app.Environment.IsDevelopment())
+{
+    try
+    {
+        await DemoVeri.YukleAsync(app.Services);
+    }
+    catch (Exception ex)
+    {
+        app.Logger.LogWarning(ex, "Demo verisi yüklenemedi.");
+    }
+}
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");
