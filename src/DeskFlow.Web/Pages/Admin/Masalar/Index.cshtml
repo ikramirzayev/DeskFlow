@@ -9,13 +9,13 @@
     <select name="SalonId" asp-items="Model.Salonlar" class="form-select d-inline w-auto">
         <option value="">Tüm salonlar</option>
     </select>
-    <button type="submit" class="btn btn-primary">Filtrele</button>
+    <button type="submit" class="btn btn-dark df-btn">Filtrele</button>
 </form>
 
 <p>
     <a asp-page="Create">Yeni Masa</a>
 </p>
-
+<div class="table-responsive">
 <table class="table align-middle">
     <thead>
         <tr>
@@ -63,3 +63,4 @@
         }
     </tbody>
 </table>
+</div>
