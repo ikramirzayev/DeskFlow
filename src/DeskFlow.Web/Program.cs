@@ -106,6 +106,12 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// Gövdesi boş hata cevaplarında (ör. olmayan adres → 404) kullanıcıya Durum sayfası gösterilir.
+// /api adresleri hariç: mobil uygulama ve Swagger kendi JSON cevabını almalı, HTML değil.
+app.UseWhen(
+    ctx => !ctx.Request.Path.StartsWithSegments("/api"),
+    dal => dal.UseStatusCodePagesWithReExecute("/Durum/{0}"));
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

@@ -14,6 +14,29 @@ DeskFlow, üniversite kütüphanesi ve çalışma salonlarındaki masaların anl
 | Ali KARA | [@Ali-kara-hub](https://github.com/Ali-kara-hub) |
 | Zeynep Şevval YILDIZ | [@zyldzz](https://github.com/zyldzz) |
 
+Grup liderliği: 1–3. hafta İkram, 4–6. hafta Ali, 7–9. hafta Zeynep.
+
+## Özellikler
+
+**Öğrenci**
+- Kayıt, giriş, çıkış; profil bilgilerini düzenleme ve şifre değiştirme
+- Salonları ve masaları görme; masanın şu anki durumu renkle gösterilir (boş / rezerve / dolu)
+- Boş masa arama: tarih, saat, salon, prizli ve sessiz bölge filtreleri
+- Rezervasyon oluşturma (30 dk – 4 saat, en fazla 7 gün sonrası, salon saatleri içinde, çakışma kontrolü)
+- Rezervasyonlarım: yaklaşan ve geçmiş rezervasyonlar, iptal
+- Masadaki QR kodla check-in (başlangıçtan 15 dk önce ile 15 dk sonra arası)
+
+**Yönetici** (`/Admin`, yalnızca `Yonetici` rolü)
+- Salon ve masa ekleme, düzenleme, silme
+- Masalara yapıştırılacak QR etiketlerinin çıktısı
+- Bütün rezervasyonları tarih, salon ve duruma göre listeleme; iptal etme
+- Anlık doluluk ve bugünün istatistikleri
+- Raporlar: günlük rezervasyon sayısı, salon dağılımı, gelmeme oranı, en yoğun saat (Chart.js)
+
+**Arka planda**
+- Check-in yapılmayan rezervasyonlar 15 dk sonra otomatik `Gelmedi`, biten rezervasyonlar `Tamamlandi` olur
+- Olmayan adreslerde Türkçe 404 sayfası, beklenmeyen hatalarda Türkçe hata sayfası
+
 ## Teknolojiler
 
 - ASP.NET Core Razor Pages (.NET 10)
@@ -28,8 +51,16 @@ DeskFlow, üniversite kütüphanesi ve çalışma salonlarındaki masaların anl
 ```
 DeskFlow/
 ├── DeskFlow.sln
-└── src/
-    └── DeskFlow.Web/        # Razor Pages uygulaması (sayfalar, API, veri erişimi)
+├── src/
+│   └── DeskFlow.Web/
+│       ├── Controllers/     # Web API (masalar, rezervasyonlar, check-in)
+│       ├── Data/            # AppDbContext, rol ve Türkçe hata mesajları
+│       ├── Migrations/      # EF Core migration'ları
+│       ├── Models/          # Salon, Masa, Rezervasyon, CheckInKaydi, Kullanici
+│       ├── Pages/           # Razor Pages (Admin/ klasörü yönetici sayfaları)
+│       └── Services/        # RezervasyonServisi, CheckInServisi, DurumGuncelleyici
+└── tests/
+    └── DeskFlow.Web.Tests/  # xUnit testleri (rezervasyon ve check-in kuralları)
 ```
 
 ## Kurulum
@@ -102,11 +133,31 @@ Check-in (giriş gerektirir):
 
 | Yöntem | Adres | Açıklama |
 |---|---|---|
-| POST | `/api/checkin` | Gövde: `{"qrKod":"DF-S1-M03"}`. Başarılıysa 200 (rezervasyon Aktif olur, CheckInKayitlari'na kayıt düşer). Masa yoksa 404; bekleyen rezervasyon yok / erken geldi / geç kaldı ise 409 |
+| POST | `/api/checkin` | Gövde: `{"qrKod":"DESKFLOW-S1-A1"}`. Başarılıysa 200 (rezervasyon Aktif olur, CheckInKayitlari'na kayıt düşer). Masa yoksa 404; bekleyen rezervasyon yok / erken geldi / geç kaldı ise 409 |
 
 Check-in penceresi başlangıçtan 15 dk önce ile 15 dk sonra arasıdır. `DurumGuncelleyici` her dakika: başlangıcından 15 dk geçmiş ve check-in yapılmamış rezervasyonları `Gelmedi`, bitişi geçmiş `Aktif` rezervasyonları `Tamamlandi` yapar.
 
 `/api` ile başlayan isteklerde giriş yoksa 401, yetki yoksa 403 döner (giriş sayfasına yönlendirilmez).
+
+## Testler
+
+Rezervasyon ve check-in kuralları xUnit ile test edilir. Testler bellekteki bir veritabanıyla (EF Core InMemory) çalışır; PostgreSQL gerekmez.
+
+```bash
+dotnet test
+```
+
+Test edilenler: çakışan rezervasyon (uç durum: 12:00'de biten ile 12:00'de başlayan çakışmaz), süre ve 7 gün sınırı, geçmiş zaman, salon saatleri, iptal yetkisi, iptal edilen saatin yeniden rezerve edilmesi, boş masa araması ve filtreleri, check-in penceresi (erken / zamanında / geç), yanlış QR kod.
+
+## Ekran görüntüleri
+
+| Boş masa arama | Rezervasyonlarım | Check-in |
+|---|---|---|
+| ![Masa Ara](docs/ekranlar/masa-ara.png) | ![Rezervasyonlarım](docs/ekranlar/rezervasyonlarim.png) | ![Check-in](docs/ekranlar/checkin.png) |
+
+| Yönetim paneli | Raporlar | QR etiketi |
+|---|---|---|
+| ![Admin](docs/ekranlar/admin.png) | ![Raporlar](docs/ekranlar/raporlar.png) | ![QR](docs/ekranlar/qr.png) |
 
 ## Çalışma kuralları
 

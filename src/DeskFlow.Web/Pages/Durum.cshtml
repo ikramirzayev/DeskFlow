@@ -1,0 +1,15 @@
+@page "{kod:int}"
+@model DeskFlow.Web.Pages.DurumModel
+@{
+    ViewData["Title"] = Model.Baslik;
+}
+
+<div class="text-center py-5">
+    <div class="display-1 fw-bold text-muted">@Model.Kod</div>
+    <h1 class="h3 mb-3">@Model.Baslik</h1>
+    <p class="lead mb-4">@Model.Aciklama</p>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a asp-page="/Index" class="btn btn-dark df-btn">Ana sayfaya dön</a>
+        <a asp-page="/Salonlar" class="btn btn-outline-secondary">Salonlara göz at</a>
+    </div>
+</div>
