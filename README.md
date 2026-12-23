@@ -63,6 +63,8 @@ DeskFlow/
     └── DeskFlow.Web.Tests/  # xUnit testleri (rezervasyon ve check-in kuralları)
 ```
 
+Tablolar, ilişkiler ve ER diyagramı için bkz. [docs/VERITABANI.md](docs/VERITABANI.md).
+
 ## Kurulum
 
 ### Gereksinimler
