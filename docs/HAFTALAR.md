@@ -12,7 +12,7 @@ Her haftanın lideri, yapılan işler ve ilgili Pull Request'ler.
 | 6 | Ali | **İkram:** Admin: rezervasyon listesi, anlık doluluk, masa QR çıktısı<br>**Ali:** Check-in servisi ve otomatik durum güncelleyici<br>**Zeynep:** Check-in sayfası, duruma göre renkli rozetler | [#18](https://github.com/ikramirzayev/DeskFlow/pull/18), [#19](https://github.com/ikramirzayev/DeskFlow/pull/19), [#20](https://github.com/ikramirzayev/DeskFlow/pull/20) |
 | 7 | Zeynep | **İkram:** Profil sayfası ve şifre değiştirme<br>**Ali:** Admin raporlar sayfası<br>**Zeynep:** Boş masa arama ve rezervasyona dolu geçiş | [#21](https://github.com/ikramirzayev/DeskFlow/pull/21), [#22](https://github.com/ikramirzayev/DeskFlow/pull/22), [#23](https://github.com/ikramirzayev/DeskFlow/pull/23) |
 | 8 | Zeynep | **İkram:** xUnit testleri, 404 ve hata sayfaları, README<br>**Ali:** Demo verisi<br>**Zeynep:** Arayüz cilası: Türkçe metinler, buton stilleri, tablo kaydırma, aktif menü | [#28](https://github.com/ikramirzayev/DeskFlow/pull/28), [#29](https://github.com/ikramirzayev/DeskFlow/pull/29), [#30](https://github.com/ikramirzayev/DeskFlow/pull/30) |
-| 9 | Zeynep | **Zeynep:** Haftalık ilerleme belgesi [#31](https://github.com/ikramirzayev/DeskFlow/pull/31)
+| 9 | Zeynep | **İkram:** README: teknik isterler tablosu ve ekran görüntüleri<br>**Ali:** Veritabanı belgesi (ER diyagramı)<br>**Zeynep:** Haftalık ilerleme belgesi | [#31](https://github.com/ikramirzayev/DeskFlow/pull/31), [#32](https://github.com/ikramirzayev/DeskFlow/pull/32), [#33](https://github.com/ikramirzayev/DeskFlow/pull/33) |
 
 Notlar:
 
