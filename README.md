@@ -63,6 +63,8 @@ DeskFlow/
     └── DeskFlow.Web.Tests/  # xUnit testleri (rezervasyon ve check-in kuralları)
 ```
 
+Tablolar, ilişkiler ve ER diyagramı için bkz. [docs/VERITABANI.md](docs/VERITABANI.md).
+
 ## Kurulum
 
 ### Gereksinimler
@@ -151,6 +153,27 @@ Check-in (giriş gerektirir):
 Check-in penceresi başlangıçtan 15 dk önce ile 15 dk sonra arasıdır. `DurumGuncelleyici` her dakika: başlangıcından 15 dk geçmiş ve check-in yapılmamış rezervasyonları `Gelmedi`, bitişi geçmiş `Aktif` rezervasyonları `Tamamlandi` yapar.
 
 `/api` ile başlayan isteklerde giriş yoksa 401, yetki yoksa 403 döner (giriş sayfasına yönlendirilmez).
+
+## Teknik isterler
+
+BLM4581 dönem projesi kurallarının 7. maddesindeki isterler ve projede nerede karşılandıkları:
+
+| İster | Projede nerede |
+|---|---|
+| ASP.NET Core (Razor Pages) | `src/DeskFlow.Web/Pages/` |
+| PostgreSQL | Npgsql sağlayıcısı, bağlantı dizesi user-secrets'ta (`Program.cs` → `UseNpgsql`) |
+| EF Core ile erişim, migration ile oluşturma | `Data/AppDbContext.cs`, `Migrations/` → `dotnet ef database update` |
+| En az 4–5 tablo | `Salonlar`, `Masalar`, `Rezervasyonlar`, `CheckInKayitlari` + Identity tabloları (`AspNetUsers`, `AspNetRoles`, `AspNetUserRoles` …); ayrıntı: [docs/VERITABANI.md](docs/VERITABANI.md) |
+| En az bir bire-çok ilişki | Salon 1–N Masa (cascade), Masa 1–N Rezervasyon (restrict), Kullanıcı 1–N Rezervasyon (restrict), Rezervasyon 1–N CheckInKaydi (cascade): `AppDbContext.OnModelCreating` |
+| Web API, en az bir varlık için tam CRUD | `Controllers/MasalarController.cs`: `GET /api/masalar`, `GET /api/masalar/{id}`, `POST`, `PUT /{id}`, `DELETE /{id}` |
+| Swagger ile test | Development ortamında `http://localhost:5080/swagger` |
+| Kendi yazdığımız ek API'ler | `RezervasyonlarController` (benim, oluştur, iptal, doluluk), `CheckInController` |
+| Formlarda doğrulama | Data Annotations (`[Required]`, `[StringLength]`, `[RegularExpression]`, `[Compare]`) + istemci tarafı `_ValidationScriptsPartial`: `KayitOl`, `GirisYap`, `RezervasyonOlustur`, `Profil`, `SifreDegistir`, Admin salon/masa formları; iş kuralları `Services/RezervasyonServisi.cs` |
+| Kullanıcı girişi | ASP.NET Core Identity, çerez ile oturum: `GirisYap`, `KayitOl`, `CikisYap` |
+| En az iki rol | `Models/Roller.cs`: `Yonetici`, `Ogrenci`; ilk açılışta `Data/RolSeed.cs` oluşturur |
+| Yönetici paneli | `Pages/Admin/`: salon ve masa CRUD, QR çıktısı, rezervasyon listesi ve iptal, raporlar. `Program.cs` → `AuthorizeFolder("/Admin", "YoneticiPolitikasi")` |
+| Mobil cihazlarda düzgün görünüm | Bootstrap 5 ızgara sistemi (`col-12 col-md-…`), tablolar `table-responsive` içinde |
+| Gizli bilgiler depoda yok | Bağlantı dizesi, yönetici ve demo şifresi `dotnet user-secrets` ile; `appsettings.json`'da boş |
 
 ## Testler
 
